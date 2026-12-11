@@ -90,11 +90,11 @@
         <div class="col-xl-4 col-md-6 col-12">
             <div class="card border-0 shadow-sm h-100 food-card transition-all">
                 <!-- Food Image Header -->
-                <div class="position-relative" style="height: 190px; overflow: hidden; background: #f8fafc; border-top-left-radius: .5rem; border-top-right-radius: .5rem;">
+                <div class="position-relative food-img-wrap" style="height: 190px; overflow: hidden; border-top-left-radius: .5rem; border-top-right-radius: .5rem;">
                     @if($donation->image && \Illuminate\Support\Facades\Storage::disk('public')->exists($donation->image))
                         <img src="{{ asset('storage/' . $donation->image) }}" alt="{{ $donation->food_name }}" class="w-100 h-100 object-fit-cover">
                     @else
-                        <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center text-muted" style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);">
+                        <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center text-muted food-img-placeholder">
                             <i class="fas fa-utensils fa-3x text-success opacity-50 mb-2"></i>
                             <span class="small fw-semibold text-success">{{ $donation->category }} Surplus</span>
                         </div>

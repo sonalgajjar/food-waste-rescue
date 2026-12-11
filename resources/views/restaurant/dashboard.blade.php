@@ -50,7 +50,7 @@
     </div>
     <div class="col-xl-2 col-md-4 col-6">
         <div class="card stat-card border-0 shadow-sm h-100" style="border-left-color: #8b5cf6 !important;">
-            <div class="stat-value text-purple mb-1" style="color: #8b5cf6;">{{ number_format($completedDonations) }}</div>
+            <div class="stat-value text-purple mb-1">{{ number_format($completedDonations) }}</div>
             <div class="stat-label">Completed Pickups</div>
         </div>
     </div>
@@ -185,6 +185,7 @@
 @section('scripts')
 <script>
     document.addEventListener('DOMContentLoaded', function() {
+        const chartTheme = window.FWRTheme ? window.FWRTheme.getChartTheme() : { textColor: '#475569', gridColor: 'rgba(0,0,0,0.05)', tooltipBg: 'rgba(15,23,42,0.9)', tooltipBorder: 'transparent', isDark: false };
         const ctx = document.getElementById('monthlyDonationsChart').getContext('2d');
         new Chart(ctx, {
             type: 'bar',
@@ -206,6 +207,9 @@
                 plugins: {
                     legend: { display: false },
                     tooltip: {
+                        backgroundColor: chartTheme.tooltipBg,
+                        borderColor: chartTheme.tooltipBorder,
+                        borderWidth: chartTheme.isDark ? 1 : 0,
                         callbacks: {
                             label: function(context) {
                                 return context.parsed.y + ' Donations Listed';
@@ -216,10 +220,13 @@
                 scales: {
                     y: {
                         beginAtZero: true,
-                        ticks: { stepSize: 1, precision: 0 },
-                        grid: { color: 'rgba(0,0,0,0.05)' }
+                        ticks: { stepSize: 1, precision: 0, color: chartTheme.textColor },
+                        grid: { color: chartTheme.gridColor }
                     },
-                    x: { grid: { display: false } }
+                    x: {
+                        ticks: { color: chartTheme.textColor },
+                        grid: { display: false }
+                    }
                 }
             }
         });

@@ -4,8 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    @include('partials.theme-init')
 
-    <title>{{ config('app.name', 'FoodRescue') }} — @yield('title', 'Dashboard')</title>
+    <title>{{ config('app.name', 'Food Waste Rescue') }} — @yield('title', 'Dashboard')</title>
 
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,8 +88,9 @@
         .sidebar-brand span {
             color: #fff;
             font-weight: 800;
-            font-size: 1.15rem;
-            letter-spacing: -.5px;
+            font-size: 1.05rem;
+            letter-spacing: -.4px;
+            white-space: nowrap;
         }
         .sidebar-menu { padding: 1rem 0; }
         .sidebar-label {
@@ -129,7 +131,7 @@
             left: var(--sidebar-width);
             right: 0;
             height: var(--topbar-height);
-            background: #fff;
+            background: var(--fwr-topbar-bg);
             border-bottom: 1px solid var(--border-color);
             display: flex;
             align-items: center;
@@ -151,7 +153,7 @@
             border: 1px solid var(--border-color);
             border-radius: .75rem;
             box-shadow: var(--card-shadow);
-            background: #fff;
+            background: var(--fwr-surface);
         }
         .card-header {
             background: transparent;
@@ -245,6 +247,7 @@
 
         @yield('styles')
     </style>
+    @include('partials.theme-styles')
     @stack('styles')
 </head>
 <body>
@@ -255,7 +258,7 @@
     <aside class="sidebar" id="sidebar">
         <a href="{{ route('home') }}" class="sidebar-brand">
             <div class="brand-icon"><i class="fas fa-seedling"></i></div>
-            <span>FoodRescue</span>
+            <span>Food Waste Rescue</span>
         </a>
 
         <nav class="sidebar-menu">
@@ -334,7 +337,7 @@
                     <i class="fas fa-th-large"></i> Dashboard
                 </a>
 
-                <div class="sidebar-label">Food Rescue</div>
+                <div class="sidebar-label">Food Waste Rescue</div>
                 <a href="{{ route('ngo.listings') }}" class="sidebar-link {{ request()->routeIs('ngo.listings') ? 'active' : '' }}">
                     <i class="fas fa-search-location"></i> Browse Listings
                 </a>
@@ -368,7 +371,10 @@
                 </ol>
             </nav>
         </div>
-        <div class="d-flex align-items-center gap-3">
+        <div class="d-flex align-items-center gap-2 gap-sm-3">
+            <!-- Theme Toggle -->
+            <x-theme-toggle />
+
             <!-- Notification Bell -->
             @php
                 $unreadCount = \App\Models\Notification::where('user_id', auth()->id())->where('is_read', false)->count();
@@ -474,6 +480,9 @@
 
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Theme Manager -->
+    <script src="{{ asset('js/theme.js') }}?v={{ file_exists(public_path('js/theme.js')) ? filemtime(public_path('js/theme.js')) : '1' }}"></script>
 
     <!-- Global: Flash messages via SweetAlert2 -->
     <script>

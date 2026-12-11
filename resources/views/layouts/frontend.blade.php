@@ -4,9 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    @include('partials.theme-init')
 
-    <title>{{ config('app.name', 'FoodRescue') }} — @yield('title', 'Empowering Food Redistribution')</title>
-    <meta name="description" content="@yield('meta_description', 'FoodRescue connects restaurants, bakeries, and banquet halls with local NGOs to redistribute surplus food to communities in need.')">
+    <title>{{ config('app.name', 'Food Waste Rescue') }} — @yield('title', 'Empowering Food Redistribution')</title>
+    <meta name="description" content="@yield('meta_description', 'Food Waste Rescue connects restaurants, bakeries, and banquet halls with local NGOs to redistribute surplus food to communities in need.')">
 
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -88,7 +89,7 @@
             position: absolute;
             bottom: 0; right: 0; left: 0;
             height: 40px;
-            background: #ffffff;
+            background: var(--fwr-body-bg);
             clip-path: polygon(0 100%, 100% 100%, 100% 0);
         }
 
@@ -125,6 +126,7 @@
             box-shadow: 0 10px 25px rgba(0,0,0,.08);
         }
     </style>
+    @include('partials.theme-styles')
     @yield('styles')
 </head>
 <body>
@@ -136,12 +138,15 @@
                 <div class="bg-success text-white rounded-3 d-flex align-items-center justify-content-center" style="width:40px;height:40px;">
                     <i class="fas fa-seedling"></i>
                 </div>
-                <span>FoodRescue</span>
+                <span>Food Waste Rescue</span>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarMain">
+            <div class="d-flex align-items-center gap-2 order-lg-2">
+                <x-theme-toggle />
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+            <div class="collapse navbar-collapse order-lg-1" id="navbarMain">
                 <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Home</a></li>
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">About</a></li>
@@ -150,7 +155,7 @@
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('faq') ? 'active' : '' }}" href="{{ route('faq') }}">FAQ</a></li>
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}" href="{{ route('contact') }}">Contact</a></li>
                 </ul>
-                <div class="d-flex align-items-center gap-2">
+                <div class="d-flex align-items-center gap-2 me-lg-2">
                     @auth
                         <a href="{{ route('dashboard') }}" class="btn btn-rescue">
                             <i class="fas fa-th-large me-1"></i> Dashboard
@@ -176,7 +181,7 @@
                         <div class="bg-success text-white rounded-3 d-flex align-items-center justify-content-center" style="width:36px;height:36px;">
                             <i class="fas fa-seedling"></i>
                         </div>
-                        <span class="h4 text-white fw-bold mb-0">FoodRescue</span>
+                        <span class="h4 text-white fw-bold mb-0">Food Waste Rescue</span>
                     </div>
                     <p class="small text-secondary mb-3">
                         Bridging food donors and NGOs to eradicate hunger and eliminate food waste across cities. Safe, transparent, real-time redistribution.
@@ -213,7 +218,7 @@
                     <h5>Contact Info</h5>
                     <ul class="list-unstyled mb-0 small text-secondary">
                         <li class="mb-2"><i class="fas fa-map-marker-alt text-success me-2"></i> 404 Rescue Hub, Navrangpura, Ahmedabad, Gujarat 380009</li>
-                        <li class="mb-2"><i class="fas fa-envelope text-success me-2"></i> contact@foodrescue.in</li>
+                        <li class="mb-2"><i class="fas fa-envelope text-success me-2"></i> contact@foodwasterescue.in</li>
                         <li class="mb-2"><i class="fas fa-phone text-success me-2"></i> +91 98765 43210</li>
                     </ul>
                 </div>
@@ -221,7 +226,7 @@
 
             <hr class="border-secondary opacity-25">
             <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small text-secondary">
-                <div>&copy; {{ date('Y') }} FoodRescue. All rights reserved.</div>
+                <div>&copy; {{ date('Y') }} Food Waste Rescue. All rights reserved.</div>
             </div>
         </div>
     </footer>
@@ -237,6 +242,9 @@
 
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Theme Manager -->
+    <script src="{{ asset('js/theme.js') }}?v={{ file_exists(public_path('js/theme.js')) ? filemtime(public_path('js/theme.js')) : '1' }}"></script>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {

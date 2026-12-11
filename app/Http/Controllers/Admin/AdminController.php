@@ -193,7 +193,7 @@ class AdminController extends Controller
                 Notification::create([
                     'user_id' => $user->id,
                     'title' => 'Registration Rejected',
-                    'message' => 'Your restaurant registration for FoodWasteRescue was reviewed and could not be approved.' . $reasonText,
+                    'message' => 'Your restaurant registration for Food Waste Rescue was reviewed and could not be approved.' . $reasonText,
                     'is_read' => false,
                 ]);
 
@@ -267,7 +267,7 @@ class AdminController extends Controller
                 Notification::create([
                     'user_id' => $user->id,
                     'title' => 'Registration Rejected',
-                    'message' => 'Your NGO registration for FoodWasteRescue was reviewed and could not be approved.' . $reasonText,
+                    'message' => 'Your NGO registration for Food Waste Rescue was reviewed and could not be approved.' . $reasonText,
                     'is_read' => false,
                 ]);
 
@@ -354,7 +354,7 @@ class AdminController extends Controller
                 'title' => 'Registration Approved',
             ],
             [
-                'message' => 'Good news! Your FoodWasteRescue account has been approved by the admin. You can now log in to your account and use the platform.',
+                'message' => 'Good news! Your Food Waste Rescue account has been approved by the admin. You can now log in to your account and use the platform.',
                 'is_read' => false,
             ]
         );

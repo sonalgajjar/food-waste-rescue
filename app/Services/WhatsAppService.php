@@ -33,13 +33,13 @@ class WhatsAppService
             'services.whatsapp.approval_message',
             config(
                 'whatsapp.approval_message',
-                'Congratulations! Your FoodWasteRescue account has been approved by the admin. You can now log in to your account and start using FoodWasteRescue. Thank you for joining FoodWasteRescue!'
+                'Congratulations! Your Food Waste Rescue account has been approved by the admin. You can now log in to your account and start using Food Waste Rescue. Thank you for joining Food Waste Rescue!'
             )
         );
 
         $message = str_replace(
             ['{name}', '{role}', '{app_name}', '{appName}'],
-            [$user->name, ucfirst((string) $user->role), config('app.name', 'FoodWasteRescue'), config('app.name', 'FoodWasteRescue')],
+            [$user->name, ucfirst((string) $user->role), config('app.name', 'Food Waste Rescue'), config('app.name', 'Food Waste Rescue')],
             $messageTemplate
         );
 
@@ -57,7 +57,7 @@ class WhatsAppService
             return ['success' => false, 'status' => 'missing_phone', 'message' => 'No phone number available.'];
         }
 
-        $message = "Hello {$user->name}, your FoodWasteRescue account registration was reviewed and could not be approved at this time" .
+        $message = "Hello {$user->name}, your Food Waste Rescue account registration was reviewed and could not be approved at this time" .
             ($reason ? " Reason: {$reason}." : ".") .
             " Please contact support if you believe this is an error.";
 
@@ -75,7 +75,7 @@ class WhatsAppService
             return ['success' => false, 'status' => 'missing_phone', 'message' => 'No phone number available.'];
         }
 
-        $message = "Welcome to FoodWasteRescue, {$user->name}! Your " . ucfirst((string)$user->role) .
+        $message = "Welcome to Food Waste Rescue, {$user->name}! Your " . ucfirst((string)$user->role) .
             " account has been registered and is pending administrator verification. We will notify you once approved.";
 
         return $this->sendTextMessage($phone, $message);
@@ -97,7 +97,7 @@ class WhatsAppService
         $ngoName = $request->ngo?->ngo_name ?? 'An NGO partner';
         $timeStr = $request->pickup_time ? $request->pickup_time->format('M d, H:i') : 'Scheduled time';
 
-        $message = "FoodWasteRescue Alert: {$ngoName} requested pickup for \"{$donation->food_name}\" ({$donation->quantity} {$donation->unit}) scheduled for {$timeStr}. Please log in to accept or decline.";
+        $message = "Food Waste Rescue Alert: {$ngoName} requested pickup for \"{$donation->food_name}\" ({$donation->quantity} {$donation->unit}) scheduled for {$timeStr}. Please log in to accept or decline.";
 
         return $this->sendTextMessage($phone, $message);
     }
@@ -118,7 +118,7 @@ class WhatsAppService
         $distStr = $distanceKm !== null ? " (~{$distanceKm} km away)" : '';
         $url = url('/ngo/donations/' . $donation->id);
 
-        $message = "FoodRescue Alert: Fresh surplus food posted near you! {$restName} posted \"{$donation->food_name}\" ({$donation->quantity} {$donation->unit}){$distStr}. Check details and claim pickup: {$url}";
+        $message = "Food Waste Rescue Alert: Fresh surplus food posted near you! {$restName} posted \"{$donation->food_name}\" ({$donation->quantity} {$donation->unit}){$distStr}. Check details and claim pickup: {$url}";
 
         return $this->sendTextMessage($phone, $message);
     }
@@ -158,7 +158,7 @@ class WhatsAppService
         $restName = $request->foodDonation?->restaurant?->restaurant_name ?? 'The donor';
         $foodName = $request->foodDonation?->food_name ?? 'food item';
 
-        $message = "Update from FoodWasteRescue: {$restName} could not accept your pickup request for \"{$foodName}\". Please browse other available food listings in your area.";
+        $message = "Update from Food Waste Rescue: {$restName} could not accept your pickup request for \"{$foodName}\". Please browse other available food listings in your area.";
 
         return $this->sendTextMessage($phone, $message);
     }
@@ -177,7 +177,7 @@ class WhatsAppService
         }
 
         $ngoName = $request->ngo?->ngo_name ?? 'The NGO partner';
-        $message = "FoodWasteRescue: {$ngoName} successfully completed redistribution of \"{$donation->food_name}\"! Thank you for saving surplus food from going to waste.";
+        $message = "Food Waste Rescue: {$ngoName} successfully completed redistribution of \"{$donation->food_name}\"! Thank you for saving surplus food from going to waste.";
 
         return $this->sendTextMessage($phone, $message);
     }
@@ -193,7 +193,7 @@ class WhatsAppService
             return ['success' => false, 'status' => 'missing_phone', 'message' => 'No phone number available.'];
         }
 
-        $message = "FoodWasteRescue Notice: Food listing \"{$donation->food_name}\" has reached its expiry time and is now marked unavailable.";
+        $message = "Food Waste Rescue Notice: Food listing \"{$donation->food_name}\" has reached its expiry time and is now marked unavailable.";
 
         return $this->sendTextMessage($phone, $message);
     }

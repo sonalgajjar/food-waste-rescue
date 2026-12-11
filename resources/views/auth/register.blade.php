@@ -1,3 +1,4 @@
+@section('title', 'Create Partner Account')
 @section('card_width', '640px')
 
 <x-guest-layout>

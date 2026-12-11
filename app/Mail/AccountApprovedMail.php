@@ -39,7 +39,7 @@ class AccountApprovedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Your FoodWasteRescue Account Has Been Approved!',
+            subject: 'Your Food Waste Rescue Account Has Been Approved!',
         );
     }
 

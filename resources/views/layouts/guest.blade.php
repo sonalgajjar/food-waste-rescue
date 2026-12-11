@@ -4,8 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    @include('partials.theme-init')
 
-    <title>{{ config('app.name', 'Food Waste Rescue') }} — Authentication</title>
+    <title>{{ config('app.name', 'Food Waste Rescue') }} — @yield('title', 'Authentication')</title>
 
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,7 +33,7 @@
         }
         body {
             font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #064e3b 0%, #047857 50%, #059669 100%);
+            background: var(--fwr-auth-bg);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -40,9 +41,9 @@
             padding: 2rem 1rem;
         }
         .auth-card {
-            background: #ffffff;
+            background: var(--fwr-auth-card-bg);
             border-radius: 1rem;
-            box-shadow: 0 20px 40px rgba(0,0,0,.2);
+            box-shadow: 0 20px 40px rgba(0,0,0,.25);
             width: 100%;
             overflow: hidden;
         }
@@ -59,9 +60,13 @@
             box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.25);
         }
     </style>
+    @include('partials.theme-styles')
     @yield('styles')
 </head>
 <body>
+    <div class="auth-theme-toggle-wrap">
+        <x-theme-toggle />
+    </div>
     <div class="container d-flex justify-content-center">
         <div class="auth-card p-4 p-md-5" style="max-width: @yield('card_width', '480px');">
             <div class="text-center mb-4">
@@ -69,7 +74,7 @@
                     <div class="bg-success text-white rounded-3 p-2 d-flex align-items-center justify-content-center" style="width:44px;height:44px;">
                         <i class="fas fa-seedling fa-lg"></i>
                     </div>
-                    <span class="h3 fw-bold mb-0">FoodRescue</span>
+                    <span class="h3 fw-bold mb-0">Food Waste Rescue</span>
                 </a>
             </div>
             {{ $slot }}
@@ -84,6 +89,9 @@
 
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Theme Manager -->
+    <script src="{{ asset('js/theme.js') }}?v={{ file_exists(public_path('js/theme.js')) ? filemtime(public_path('js/theme.js')) : '1' }}"></script>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {

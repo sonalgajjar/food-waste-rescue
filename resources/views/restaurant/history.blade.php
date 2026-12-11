@@ -173,7 +173,7 @@
                 </p>
 
                 <!-- OTP Display Box -->
-                <div class="p-3 rounded-4 mb-3" style="background: #f0fdf4; border: 2px dashed #059669;">
+                <div class="p-3 rounded-4 mb-3 otp-display-box">
                     <div class="text-uppercase text-muted fw-bold small mb-1" style="letter-spacing: 1px;">6-Digit Handover OTP</div>
                     <div class="display-4 fw-bolder text-success letter-spacing-lg mb-2" id="handoverOtpCode">------</div>
                     <div class="small text-muted" id="handoverTimerText">
@@ -184,7 +184,7 @@
                 <!-- QR Code Display Box -->
                 <div class="mb-3">
                     <div class="text-muted small fw-semibold mb-2">Or volunteer can scan this QR code directly:</div>
-                    <div id="handoverQrContainer" class="p-2 bg-white rounded-3 shadow-sm d-inline-block border">
+                    <div id="handoverQrContainer" class="p-2 bg-white qr-safe-bg rounded-3 shadow-sm d-inline-block border">
                         <img id="handoverQrImage" src="" alt="Handover QR Code" style="width: 180px; height: 180px;">
                     </div>
                 </div>

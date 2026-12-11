@@ -47,7 +47,7 @@
         </div>
     </div>
     <div class="col-md-4">
-        <div class="card border-0 shadow-sm p-3 bg-purple bg-opacity-10 rounded-3" style="background-color: #f3e8ff;">
+        <div class="card border-0 shadow-sm p-3 bg-purple-soft rounded-3">
             <div class="d-flex align-items-center gap-3">
                 <div class="text-white p-3 rounded-circle" style="background-color: #8b5cf6;">
                     <i class="fas fa-check-double fa-lg"></i>
@@ -89,7 +89,7 @@
     </div>
     <div class="col-xl-2 col-md-4 col-6">
         <div class="card stat-card border-0 shadow-sm text-center p-3 h-100" style="border-left-color: #8b5cf6 !important;">
-            <div class="stat-value text-purple mb-1" style="color: #8b5cf6;">{{ number_format($totalPickups) }}</div>
+            <div class="stat-value text-purple mb-1">{{ number_format($totalPickups) }}</div>
             <div class="stat-label">Completed Pickups</div>
         </div>
     </div>
@@ -253,6 +253,7 @@
 @section('scripts')
 <script>
     document.addEventListener('DOMContentLoaded', function() {
+        const chartTheme = window.FWRTheme ? window.FWRTheme.getChartTheme() : { textColor: '#475569', gridColor: 'rgba(0,0,0,0.05)', doughnutBorder: '#ffffff', tooltipBg: 'rgba(15,23,42,0.9)', tooltipBorder: 'transparent', isDark: false };
         const ctx = document.getElementById('adminAnalyticsChart').getContext('2d');
         new Chart(ctx, {
             type: 'line',
@@ -283,16 +284,23 @@
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
-                    legend: { position: 'top' },
-                    tooltip: { mode: 'index', intersect: false }
+                    legend: { position: 'top', labels: { color: chartTheme.textColor } },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                        backgroundColor: chartTheme.tooltipBg,
+                        borderColor: chartTheme.tooltipBorder,
+                        borderWidth: chartTheme.isDark ? 1 : 0
+                    }
                 },
                 scales: {
                     y: {
                         beginAtZero: true,
-                        ticks: { stepSize: 1, precision: 0 },
-                        grid: { color: 'rgba(0,0,0,0.05)' }
+                        ticks: { stepSize: 1, precision: 0, color: chartTheme.textColor },
+                        grid: { color: chartTheme.gridColor }
                     },
                     x: {
+                        ticks: { color: chartTheme.textColor },
                         grid: { display: false }
                     }
                 }
@@ -316,14 +324,19 @@
                             '#10b981', '#3b82f6', '#f59e0b', '#ec4899', '#8b5cf6', '#6366f1', '#6b7280'
                         ],
                         borderWidth: 2,
-                        borderColor: '#ffffff'
+                        borderColor: chartTheme.doughnutBorder
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: {
-                        legend: { position: 'bottom', labels: { boxWidth: 12 } }
+                        legend: { position: 'bottom', labels: { boxWidth: 12, color: chartTheme.textColor } },
+                        tooltip: {
+                            backgroundColor: chartTheme.tooltipBg,
+                            borderColor: chartTheme.tooltipBorder,
+                            borderWidth: chartTheme.isDark ? 1 : 0
+                        }
                     },
                     cutout: '65%'
                 }

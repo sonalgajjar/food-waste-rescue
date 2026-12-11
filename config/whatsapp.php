@@ -73,6 +73,6 @@ return [
     */
     'approval_message' => env(
         'WHATSAPP_APPROVAL_MESSAGE',
-        'Congratulations! Your FoodWasteRescue account has been approved by the admin. You can now log in to your account and start using FoodWasteRescue. Thank you for joining FoodWasteRescue!'
+        'Congratulations! Your Food Waste Rescue account has been approved by the admin. You can now log in to your account and start using Food Waste Rescue. Thank you for joining Food Waste Rescue!'
     ),
 ];

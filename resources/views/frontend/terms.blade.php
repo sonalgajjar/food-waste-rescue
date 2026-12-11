@@ -1,6 +1,6 @@
 @extends('layouts.frontend')
 
-@section('title', 'Terms & Conditions — Food Waste Rescue')
+@section('title', 'Terms & Conditions')
 
 @section('content')
 <section class="bg-success text-white py-5">

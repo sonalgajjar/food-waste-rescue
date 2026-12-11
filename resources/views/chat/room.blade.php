@@ -40,7 +40,7 @@
                 </div>
 
                 <!-- Chat Messages Body -->
-                <div class="card-body p-4 chat-body" id="chatMessagesContainer" style="height: 480px; overflow-y: auto; background: #f8fafc;">
+                <div class="card-body p-4 chat-body" id="chatMessagesContainer" style="height: 480px; overflow-y: auto;">
                     @forelse($messages as $msg)
                         @php
                             $isMe = ($msg->user_id === auth()->id());

@@ -1,3 +1,5 @@
+@section('title', 'Log In')
+
 <x-guest-layout>
     {{-- Back to Home --}}
     <div class="mb-3">

@@ -1,6 +1,6 @@
 @extends('layouts.frontend')
 
-@section('title', 'Contact Us — Food Waste Rescue')
+@section('title', 'Contact Us')
 
 @section('content')
 <section class="bg-success text-white py-5">
@@ -74,7 +74,7 @@
                         </div>
                         <div>
                             <h6 class="fw-bold mb-1">Email Us</h6>
-                            <p class="text-muted small mb-0">support@foodrescue.com / contact@foodrescue.com</p>
+                            <p class="text-muted small mb-0">support@foodwasterescue.com / contact@foodwasterescue.com</p>
                         </div>
                     </div>
 

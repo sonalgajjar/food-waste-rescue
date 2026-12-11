@@ -29,7 +29,7 @@ class ContactReplyMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Reply to your contact message - FoodRescue',
+            subject: 'Reply to your contact message - Food Waste Rescue',
         );
     }
 

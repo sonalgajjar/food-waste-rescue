@@ -23,7 +23,7 @@
 </div>
 
 @if(isset($recentFoodAlerts) && $recentFoodAlerts->isNotEmpty())
-    <div class="card border-0 shadow-sm mb-4 border-start border-success border-4" style="background: #f0fdf4;">
+    <div class="card border-0 shadow-sm mb-4 border-start border-success border-4 alert-nearby-card">
         <div class="card-body p-3">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <div class="d-flex align-items-center gap-3">
@@ -112,10 +112,10 @@
         <div class="card stat-card border-0 shadow-sm h-100" style="border-left-color: #8b5cf6 !important;">
             <div class="d-flex justify-content-between align-items-center">
                 <div>
-                    <div class="stat-value text-purple" style="color: #8b5cf6;">{{ number_format($totalMealsRescued) }}</div>
+                    <div class="stat-value text-purple">{{ number_format($totalMealsRescued) }}</div>
                     <div class="stat-label">Meals Rescued (Total)</div>
                 </div>
-                <div class="stat-icon bg-opacity-10 text-purple" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">
+                <div class="stat-icon bg-purple-soft text-purple">
                     <i class="fas fa-hands-helping"></i>
                 </div>
             </div>
@@ -256,6 +256,7 @@
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         // 1. Render Monthly Pickups Chart
+        const chartTheme = window.FWRTheme ? window.FWRTheme.getChartTheme() : { textColor: '#475569', gridColor: 'rgba(0,0,0,0.05)', tooltipBg: 'rgba(15,23,42,0.9)', tooltipBorder: 'transparent', isDark: false };
         const chartCanvas = document.getElementById('ngoMonthlyChart');
         if (chartCanvas) {
             const ctx = chartCanvas.getContext('2d');
@@ -282,6 +283,9 @@
                     plugins: {
                         legend: { display: false },
                         tooltip: {
+                            backgroundColor: chartTheme.tooltipBg,
+                            borderColor: chartTheme.tooltipBorder,
+                            borderWidth: chartTheme.isDark ? 1 : 0,
                             callbacks: {
                                 label: function(context) {
                                     return context.parsed.y + ' Pickups Completed';
@@ -294,13 +298,15 @@
                             beginAtZero: true,
                             ticks: {
                                 stepSize: 1,
-                                precision: 0
+                                precision: 0,
+                                color: chartTheme.textColor
                             },
                             grid: {
-                                color: 'rgba(0,0,0,0.05)'
+                                color: chartTheme.gridColor
                             }
                         },
                         x: {
+                            ticks: { color: chartTheme.textColor },
                             grid: { display: false }
                         }
                     }

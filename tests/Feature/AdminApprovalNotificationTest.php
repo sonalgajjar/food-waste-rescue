@@ -291,17 +291,17 @@ class AdminApprovalNotificationTest extends TestCase
         $mailable = new AccountApprovedMail($user);
 
         // 1. Check Subject
-        $mailable->assertHasSubject('Your FoodWasteRescue Account Has Been Approved!');
+        $mailable->assertHasSubject('Your Food Waste Rescue Account Has Been Approved!');
 
         // 2. Check HTML Body
         $renderedHtml = $mailable->render();
         $this->assertStringContainsString('Hello Test Restaurant Owner,', $renderedHtml);
-        $this->assertStringContainsString('Good news! Your FoodWasteRescue account has been approved by the admin. You can now log in to your account and use the platform.', $renderedHtml);
+        $this->assertStringContainsString('Good news! Your Food Waste Rescue account has been approved by the admin. You can now log in to your account and use the platform.', $renderedHtml);
         $this->assertStringContainsString('Your account type:', $renderedHtml);
         $this->assertStringContainsString('Restaurant', $renderedHtml);
         $this->assertStringContainsString(route('login'), $renderedHtml);
-        $this->assertStringContainsString('Thank you for joining FoodWasteRescue!', $renderedHtml);
-        $this->assertStringContainsString('FoodWasteRescue Team', $renderedHtml);
+        $this->assertStringContainsString('Thank you for joining Food Waste Rescue!', $renderedHtml);
+        $this->assertStringContainsString('Food Waste Rescue Team', $renderedHtml);
     }
 
     public function test_account_stays_approved_if_email_delivery_fails(): void

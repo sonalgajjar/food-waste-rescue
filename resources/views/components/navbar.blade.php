@@ -10,7 +10,7 @@
                         </svg>
                     </div>
                     <span class="font-extrabold text-2xl tracking-tight bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent group-hover:opacity-90 transition-opacity">
-                        RescueShare
+                        Food Waste Rescue
                     </span>
                 </a>
             </div>
@@ -27,6 +27,7 @@
                     <a href="{{ route('login') }}" class="text-slate-700 hover:text-emerald-600 text-sm font-medium transition-colors duration-200">Login</a>
                     <a href="{{ route('register') }}" class="bg-emerald-600 text-white px-5 py-2.5 rounded-xl font-medium text-sm hover:bg-emerald-700 shadow-md shadow-emerald-600/10 hover:shadow-lg hover:shadow-emerald-600/20 transition-all duration-200">Register</a>
                 @endauth
+                <x-theme-toggle />
             </div>
 
             <!-- Mobile menu button -->

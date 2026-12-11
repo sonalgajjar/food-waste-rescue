@@ -1,6 +1,6 @@
 @extends('layouts.frontend')
 
-@section('title', 'Verify Donation Certificate — FoodRescue')
+@section('title', 'Verify Donation Certificate')
 
 @section('content')
 <div class="container py-5 my-4">

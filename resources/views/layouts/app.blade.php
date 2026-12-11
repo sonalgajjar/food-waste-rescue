@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    @include('partials.theme-init')
     <meta name="description" content="@yield('meta_description', 'Food Waste Rescue — Connecting restaurants with surplus food to NGOs and communities in need.')">
 
     <title>{{ config('app.name', 'Food Waste Rescue') }} — @yield('title', 'Save Food, Feed Lives')</title>
@@ -117,7 +118,7 @@
         .section-header h2 {
             font-weight: 800;
             font-size: 2.25rem;
-            color: var(--secondary);
+            color: var(--fwr-text);
         }
         .section-header p {
             color: var(--text-muted);
@@ -173,6 +174,7 @@
 
         @yield('styles')
     </style>
+    @include('partials.theme-styles')
     @stack('styles')
 </head>
 <body>
@@ -192,6 +194,9 @@
 
     <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Theme Manager -->
+    <script src="{{ asset('js/theme.js') }}?v={{ file_exists(public_path('js/theme.js')) ? filemtime(public_path('js/theme.js')) : '1' }}"></script>
 
     <!-- Global Flash Messages via SweetAlert2 -->
     <script>
